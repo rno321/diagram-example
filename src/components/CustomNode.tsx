@@ -8,8 +8,8 @@ export function FlowNode({ data }: NodeProps) {
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.1)',
-                border: '2px solid rgba(255, 0, 113, 0.4)',
-                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
+                border: '2px solid rgba(59, 130, 246, 0.5)',
+                boxShadow: '0 8px 32px 0 rgba(59, 130, 246, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
             }}
@@ -18,7 +18,7 @@ export function FlowNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#ff0071' }}
+                style={{ background: '#3b82f6' }}
             />
 
             <div className="flex flex-col items-center">
@@ -32,7 +32,7 @@ export function FlowNode({ data }: NodeProps) {
                 type="source"
                 position={Position.Bottom}
                 className="w-3 h-3"
-                style={{ background: '#ff0071' }}
+                style={{ background: '#3b82f6' }}
             />
         </div>
     );
@@ -45,8 +45,8 @@ export function TaskNode({ data }: NodeProps) {
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.9)',
-                border: '2px solid rgba(255, 0, 113, 0.5)',
-                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.25)',
+                border: '2px solid rgba(59, 130, 246, 0.6)',
+                boxShadow: '0 8px 32px 0 rgba(59, 130, 246, 0.3)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
             }}
@@ -55,7 +55,7 @@ export function TaskNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#ff0071' }}
+                style={{ background: '#3b82f6' }}
             />
 
             <div className="flex flex-col items-center">
@@ -69,7 +69,7 @@ export function TaskNode({ data }: NodeProps) {
                 type="source"
                 position={Position.Bottom}
                 className="w-3 h-3"
-                style={{ background: '#ff0071' }}
+                style={{ background: '#3b82f6' }}
             />
         </div>
     );
@@ -82,8 +82,8 @@ export function EndNode({ data }: NodeProps) {
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.9)',
-                border: '2px solid rgba(255, 0, 113, 0.5)',
-                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.2)',
+                border: '2px solid rgba(59, 130, 246, 0.6)',
+                boxShadow: '0 8px 32px 0 rgba(59, 130, 246, 0.25)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
             }}
@@ -92,7 +92,7 @@ export function EndNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#ff0071' }}
+                style={{ background: '#3b82f6' }}
             />
 
             <div className="flex flex-col items-center">
