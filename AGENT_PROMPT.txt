@@ -11,16 +11,18 @@ NODE FORMAT:
   "id": "unique-id",
   "type": "flow|task|end",
   "data": {
-    "label": "🌊/⚡/🎉 Name",
+    "label": "Human Readable Title",
     "description": "Brief description"
   },
   "position": {"x": 250, "y": <vertical_position>}
 }
 
 NODE TYPES:
-- Flow start → type: "flow", icon: 🌊
-- Tasks → type: "task", icon: ⚡  
-- Flow end → type: "end", icon: 🎉
+- Flow start → type: "flow" (icon: PlayCircle from Lucide)
+- Tasks → type: "task" (icon: Zap from Lucide)
+- Flow end → type: "end" (icon: CheckCircle2 from Lucide)
+
+Note: Icons are rendered by Lucide React in components, NOT in DSL.
 
 LAYOUT RULES:
 - All nodes at x: 250 (vertical alignment)
@@ -33,14 +35,13 @@ EDGE FORMAT:
 {
   "id": "edge-source-target",
   "source": "source-id",
-  "target": "target-id",
-  "type": "straight",
-  "animated": true,
-  "style": {"stroke": "#10b981", "strokeWidth": 3}
+  "target": "target-id"
 }
 
-EDGE COLORS:
-- Use green tones: #10b981, #22c55e
+CRITICAL: NO STYLING IN DSL
+- DO NOT include "type", "animated", or "style" on edges
+- Edge styling is handled by defaultEdgeOptions in DSLDiagram.tsx
+- Keep edges minimal: only id, source, and target
 
 WORKFLOW MAPPING:
 1. @flow function → "Flow Start" node
@@ -50,12 +51,19 @@ WORKFLOW MAPPING:
 
 CRITICAL RULES:
 ✓ Unique IDs for all nodes/edges
-✓ Vertical center-aligned layout
-✓ 150px minimum spacing
-✓ Animated green edges
-✓ NO parent-child relationships
-✓ NO inline styling on nodes
+✓ Vertical center-aligned layout (x: 250 for all nodes)
+✓ 170px spacing between nodes
+✓ NO parent-child relationships (no parentNode property)
+✓ NO style properties anywhere in DSL
+✓ NO emojis in labels (use human-readable titles)
+✓ Edges: ONLY id, source, target (nothing else)
+✓ Labels should be clear titles for lay audience
 ✓ Extract descriptions from docstrings
+
+SEPARATION OF CONCERNS:
+- DSL = Data only (structure, labels, positions)
+- Styling = Component files (CustomNode.tsx, DSLDiagram.tsx)
+- Icons = Lucide React (rendered by components)
 
 Return only valid JSON, no markdown formatting.
 

@@ -6,9 +6,9 @@ A simple, clean React Flow DSL renderer that lets you paste JSON and visualize i
 
 - 🎨 **Live DSL Rendering** - Paste your DSL JSON and see it instantly
 - 📊 **Interactive Diagrams** - Zoom, pan, minimap controls
-- 🎯 **Group Nodes** - Supports parent-child node relationships
-- 💅 **Custom Styling** - Apply custom styles directly in the DSL
-- ✅ **Status Indicators** - Color-coded status badges
+- 💅 **Theme-based Styling** - Glassmorphic blue theme with Lucide icons
+- 🎯 **Clean DSL Format** - Pure data structure, styling in components
+- 🔄 **Animated Connections** - Smooth animated edges between nodes
 - 🚀 **Built with React Flow 12 & Next.js 15**
 
 ## Getting Started
@@ -37,63 +37,117 @@ npm run dev
 
 ## DSL Format
 
-The DSL is standard React Flow JSON format:
+The DSL uses a **clean, style-free JSON format**. Styling is handled by theme components, not the DSL.
 
 ```json
 {
   "nodes": [
     {
-      "id": "node-1",
-      "type": "group",
+      "id": "flow-start",
+      "type": "flow",
       "data": {
-        "label": "My Flow",
-        "status": "Completed"
+        "label": "Flow Start",
+        "description": "Stock Market Assistant"
       },
-      "position": { "x": 0, "y": 0 },
-      "style": {
-        "width": 250,
-        "height": 150,
-        "backgroundColor": "rgba(200, 200, 255, 0.6)",
-        "borderRadius": "5px"
-      }
+      "position": { "x": 250, "y": 50 }
     },
     {
-      "id": "node-2",
+      "id": "task-1",
+      "type": "task",
       "data": {
-        "label": "My Task",
-        "status": "Running"
+        "label": "Process Request",
+        "description": "Handle incoming stock query"
       },
-      "position": { "x": 25, "y": 70 },
-      "parentNode": "node-1",
-      "extent": "parent"
+      "position": { "x": 250, "y": 220 }
+    },
+    {
+      "id": "flow-complete",
+      "type": "end",
+      "data": {
+        "label": "Flow Complete",
+        "description": "Response sent to user"
+      },
+      "position": { "x": 250, "y": 390 }
     }
   ],
   "edges": [
     {
-      "id": "e1-2",
-      "source": "node-1",
-      "target": "node-2",
-      "animated": true
+      "id": "edge-1",
+      "source": "flow-start",
+      "target": "task-1"
+    },
+    {
+      "id": "edge-2",
+      "source": "task-1",
+      "target": "flow-complete"
     }
   ]
 }
 ```
 
-## Supported Features
+### Key Principles
 
-- ✅ **Nodes** - All React Flow node types
-- ✅ **Edges** - All edge types (animated, custom styles)
-- ✅ **Groups** - Parent-child relationships with `parentNode`
-- ✅ **Custom Styles** - Apply styles directly to nodes/edges
-- ✅ **Data Attributes** - Custom data like status, labels, etc.
-- ✅ **Positioning** - Absolute positioning with x/y coordinates
+**❌ DO NOT include in DSL:**
+
+- Style properties (colors, borders, sizes)
+- Edge types or animation flags
+- Emojis in labels
+- CSS or Tailwind classes
+
+**✅ DSL should ONLY contain:**
+
+- Node IDs, types (`flow`, `task`, `end`), and positions
+- Human-readable labels and descriptions
+- Edge connections (id, source, target)
+
+**Styling is handled by:**
+
+- `CustomNode.tsx` - Node appearance, icons, colors
+- `DSLDiagram.tsx` - Edge styles, animations, layout
+
+## Architecture
+
+### Separation of Concerns
+
+- **DSL (Data)** - Pure structure: nodes, edges, positions, labels
+- **Components (Presentation)** - Styling, icons, colors, animations
+- **Theme** - Consistent visual design across all diagrams
+
+### Node Types
+
+- `flow` - Flow start/entry points (blue PlayCircle icon)
+- `task` - Task operations (blue Zap icon)
+- `end` - Flow completion (green CheckCircle2 icon)
+
+### Styling System
+
+- **Glassmorphic Design** - Translucent backgrounds with blur effects
+- **Blue Theme** - Professional blue borders and shadows
+- **Lucide Icons** - Clean, modern SVG icons
+- **Animated Edges** - Grey dashed connecting lines
 
 ## Technologies
 
 - [Next.js 15](https://nextjs.org/) - React framework
 - [React Flow](https://reactflow.dev/) - Flow diagram library
+- [Lucide React](https://lucide.dev/) - Icon system
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
 - [TypeScript](https://www.typescriptlang.org/) - Type safety
+
+## File Structure
+
+```
+src/components/
+  ├── CustomNode.tsx         # Node components (FlowNode, TaskNode, EndNode)
+  ├── DSLDiagram.tsx         # Main diagram renderer with edge styling
+  └── CustomNode copy.tsx    # Alternative node styles
+
+Root files:
+  ├── PROMPT_TEMPLATE.md     # Detailed DSL generation guide
+  ├── AGENT_PROMPT.txt       # Concise DSL generation rules
+  ├── stock-market-bot-dsl.json  # Example workflow DSL
+  └── prefect-workflow-dsl.json  # Simple test DSL
+```
 
 ## License
 

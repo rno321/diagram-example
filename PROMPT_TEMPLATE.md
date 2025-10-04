@@ -30,12 +30,14 @@ Generate a JSON object with two main arrays:
 
 Map Prefect concepts to React Flow node types:
 
-| Prefect Element | Node Type | Description                      | Icon Suggestion |
-| --------------- | --------- | -------------------------------- | --------------- |
-| Flow start      | `"flow"`  | Entry point, flow initialization | 🌊              |
-| Task execution  | `"task"`  | Individual task operations       | ⚡              |
-| Flow completion | `"end"`   | Final result/output              | 🎉              |
-| Subflow         | `"flow"`  | Nested flow execution            | 🌊              |
+| Prefect Element | Node Type | Description                      |
+| --------------- | --------- | -------------------------------- |
+| Flow start      | `"flow"`  | Entry point, flow initialization |
+| Task execution  | `"task"`  | Individual task operations       |
+| Flow completion | `"end"`   | Final result/output              |
+| Subflow         | `"flow"`  | Nested flow execution            |
+
+**Note**: Icons are handled by Lucide React in the CustomNode components, not in the DSL.
 
 ### 3. Node Structure
 
@@ -86,38 +88,43 @@ Create edges for each execution flow:
 {
   "id": "edge-source-to-target",
   "source": "source-node-id",
-  "target": "target-node-id",
-  "type": "straight",
-  "animated": true,
-  "style": {
-    "stroke": "#10b981",
-    "strokeWidth": 3
-  }
+  "target": "target-node-id"
 }
 ```
 
 **Edge Configuration:**
 
-- Always use `"type": "straight"` for clean vertical connections
-- Flow → Task: Green (`#10b981`)
-- Task → Task: Green (`#22c55e`)
-- Task → Result: Green (`#22c55e`)
+- **CRITICAL**: DO NOT include `type`, `animated`, or `style` properties in edges
+- Edge styling is handled by the `defaultEdgeOptions` in DSLDiagram.tsx
+- Keep edges minimal with only `id`, `source`, and `target`
 
 ### 6. Styling Theme
 
-**DO NOT** include inline styles on nodes. The custom node components handle styling with:
+**CRITICAL: NO STYLE INFORMATION IN DSL**
 
-- Glassmorphic effects (backdrop-filter, semi-transparent backgrounds)
-- Color-coded borders (green for flows, yellow for tasks)
-- Rounded corners and shadows
-- Tailwind CSS classes
+The DSL JSON should contain **ZERO styling information**:
 
-**Color Palette:**
+❌ **DO NOT** include:
 
-- Flow nodes: Green tones (#10b981, emerald)
-- Task nodes: Yellow/amber tones (#fbbf24)
-- End nodes: Dark green (#2e7d32)
-- Edges: Green gradient (#10b981 → #22c55e)
+- `style` properties on edges
+- `type` properties on edges (handled by defaults)
+- `animated` properties (handled by defaults)
+- Color values anywhere
+- Stroke width values
+- Any CSS or styling properties
+
+✅ **DSL should ONLY contain**:
+
+- Node IDs, types, and positions
+- Node labels and descriptions (human-readable text)
+- Edge source and target connections
+
+**Styling is handled by theme components:**
+
+- Node styling: CustomNode.tsx components (FlowNode, TaskNode, EndNode)
+- Edge styling: DSLDiagram.tsx `defaultEdgeOptions`
+- Theme colors: Configured in component files, not DSL
+- Icons: Lucide React icons rendered by components
 
 ### 7. Workflow Analysis Steps
 
@@ -153,7 +160,7 @@ Generate:
       "id": "flow-start",
       "type": "flow",
       "data": {
-        "label": "🌊 Flow Start",
+        "label": "Flow Start",
         "description": "Main workflow"
       },
       "position": { "x": 250, "y": 50 }
@@ -162,7 +169,7 @@ Generate:
       "id": "task-process-data",
       "type": "task",
       "data": {
-        "label": "⚡ process_data",
+        "label": "Process Data",
         "description": "Process the input data"
       },
       "position": { "x": 250, "y": 220 }
@@ -171,7 +178,7 @@ Generate:
       "id": "flow-result",
       "type": "end",
       "data": {
-        "label": "🎉 Flow Complete",
+        "label": "Flow Complete",
         "description": "Workflow completed"
       },
       "position": { "x": 250, "y": 390 }
@@ -181,18 +188,12 @@ Generate:
     {
       "id": "edge-start-to-task",
       "source": "flow-start",
-      "target": "task-process-data",
-      "type": "straight",
-      "animated": true,
-      "style": { "stroke": "#10b981", "strokeWidth": 3 }
+      "target": "task-process-data"
     },
     {
       "id": "edge-task-to-result",
       "source": "task-process-data",
-      "target": "flow-result",
-      "type": "straight",
-      "animated": true,
-      "style": { "stroke": "#22c55e", "strokeWidth": 3 }
+      "target": "flow-result"
     }
   ]
 }
@@ -205,24 +206,24 @@ Generate:
 - [ ] Vertical spacing of 170px between nodes
 - [ ] All nodes centered horizontally (same x value)
 - [ ] Edges connect in execution order
-- [ ] All edges use `type: "straight"` for clean lines
-- [ ] Animated edges with green color scheme
+- [ ] Edges have ONLY id, source, and target (no style properties)
 - [ ] Flow starts with type "flow"
 - [ ] Flow ends with type "end"
 - [ ] Tasks use type "task"
-- [ ] Labels include emojis (🌊 for flow, ⚡ for task, 🎉 for end)
+- [ ] Labels are human-readable titles (no emojis, no underscores)
 - [ ] Descriptions extracted from docstrings or inferred
 - [ ] Valid JSON format
 
 ## Common Pitfalls to Avoid
 
 ❌ **DO NOT** use `parentNode` or `extent: "parent"` - breaks edge rendering
-❌ **DO NOT** include inline style objects on nodes - custom components handle this
+❌ **DO NOT** include ANY style properties in the DSL - styling is handled by components
+❌ **DO NOT** include `type`, `animated`, or `style` on edges - defaults handle this
 ❌ **DO NOT** use `type: "group"` - not needed without parent-child relationships
 ❌ **DO NOT** overlap nodes - ensure adequate vertical spacing (170px)
 ❌ **DO NOT** use different x coordinates - keep nodes aligned vertically
 ❌ **DO NOT** forget edge IDs - must be unique
-❌ **DO NOT** use curved edge types - always use `type: "straight"` for vertical layouts
+❌ **DO NOT** include emojis in labels - icons are rendered by Lucide React components
 
 ## Success Criteria
 
