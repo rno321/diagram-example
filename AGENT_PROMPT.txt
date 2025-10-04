@@ -19,8 +19,10 @@ NODE FORMAT:
 
 NODE TYPES:
 - Flow start → type: "flow" (icon: PlayCircle from Lucide)
-- Tasks → type: "task" (icon: Zap from Lucide)
-- Flow end → type: "end" (icon: CheckCircle2 from Lucide)
+  ⚠️  ONLY include if there's a SPECIFIC TRIGGER (webhook, schedule, event, etc.)
+  ❌ Skip if workflow just executes tasks with no trigger
+- Tasks → type: "task" (icon: Zap from Lucide) - Always include
+- Flow end → type: "end" (icon: CheckCircle2 from Lucide) - Always include
 
 Note: Icons are rendered by Lucide React in components, NOT in DSL.
 
@@ -44,10 +46,22 @@ CRITICAL: NO STYLING IN DSL
 - Keep edges minimal: only id, source, and target
 
 WORKFLOW MAPPING:
-1. @flow function → "Flow Start" node
+1. Check for trigger/starting criteria
+   - If webhook/schedule/event exists → create "Flow Start" node
+   - If no trigger → skip, start with first task
 2. @task functions → task nodes (one per task)
 3. Function calls → edges showing execution order
 4. Return statement → "Flow Complete" node
+
+TRIGGER EXAMPLES (include Flow Start):
+✓ "Triggered by Telegram message"
+✓ "Runs daily at 9am"
+✓ "Webhook from Stripe"
+✓ "On file upload to S3"
+
+NO TRIGGER (skip Flow Start):
+✗ Generic workflow with just tasks
+✗ No specific starting event mentioned
 
 CRITICAL RULES:
 ✓ Unique IDs for all nodes/edges

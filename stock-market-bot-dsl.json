@@ -4,8 +4,8 @@
             "id": "flow-start",
             "type": "flow",
             "data": {
-                "label": "Flow Start",
-                "description": "Stock Market Assistant - Telegram Bot"
+                "label": "Telegram Message Received",
+                "description": "User sends stock query via Telegram"
             },
             "position": {
                 "x": 250,

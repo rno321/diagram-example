@@ -30,14 +30,16 @@ Generate a JSON object with two main arrays:
 
 Map Prefect concepts to React Flow node types:
 
-| Prefect Element | Node Type | Description                      |
-| --------------- | --------- | -------------------------------- |
-| Flow start      | `"flow"`  | Entry point, flow initialization |
-| Task execution  | `"task"`  | Individual task operations       |
-| Flow completion | `"end"`   | Final result/output              |
-| Subflow         | `"flow"`  | Nested flow execution            |
+| Prefect Element | Node Type | Description                       | When to Include                 |
+| --------------- | --------- | --------------------------------- | ------------------------------- |
+| Flow start      | `"flow"`  | Entry point with specific trigger | Only if there's a trigger/event |
+| Task execution  | `"task"`  | Individual task operations        | Always                          |
+| Flow completion | `"end"`   | Final result/output               | Always                          |
+| Subflow         | `"flow"`  | Nested flow execution             | If applicable                   |
 
 **Note**: Icons are handled by Lucide React in the CustomNode components, not in the DSL.
+
+**Important**: The Flow Start node is **optional**. Only include it when the workflow has a specific trigger or starting criteria (webhook, schedule, event, etc.). If the workflow simply executes tasks sequentially without a trigger, start with the first task directly.
 
 ### 3. Node Structure
 
@@ -128,11 +130,22 @@ The DSL JSON should contain **ZERO styling information**:
 
 ### 7. Workflow Analysis Steps
 
-1. **Identify flow entry point**: `@flow` decorator → create "Flow Start" node
+1. **Identify flow entry point**:
+   - **ONLY** create a "Flow Start" node if there's a specific trigger/starting criteria
+   - Valid triggers: webhook, scheduled event, message received, file upload, API call, manual trigger
+   - If no explicit trigger exists, start directly with the first task
 2. **Extract tasks**: Each `@task` function → create task node
+
 3. **Determine execution order**: Follow function calls within flow → create edges
+
 4. **Capture returns**: Flow return statement → create "Flow Complete" node
+
 5. **Add descriptions**: Use docstrings, comments, or function names
+
+**Flow Start Node Guidelines:**
+
+- ✅ Include if: "Triggered by webhook", "Scheduled daily at 9am", "When message received", "On file upload"
+- ❌ Skip if: Generic workflow with no specific trigger, just sequential task execution
 
 ### 8. Example Mapping
 
@@ -207,7 +220,7 @@ Generate:
 - [ ] All nodes centered horizontally (same x value)
 - [ ] Edges connect in execution order
 - [ ] Edges have ONLY id, source, and target (no style properties)
-- [ ] Flow starts with type "flow"
+- [ ] Flow start node only included if there's a specific trigger
 - [ ] Flow ends with type "end"
 - [ ] Tasks use type "task"
 - [ ] Labels are human-readable titles (no emojis, no underscores)
