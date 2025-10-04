@@ -1,0 +1,62 @@
+{
+    "nodes": [
+        {
+            "id": "flow-start",
+            "type": "flow",
+            "data": {
+                "label": "🌊 Flow Start",
+                "description": "Starting main test flow"
+            },
+            "position": {
+                "x": 250,
+                "y": 50
+            }
+        },
+        {
+            "id": "task-test-task",
+            "type": "task",
+            "data": {
+                "label": "⚡ test_task",
+                "description": "A simple test task"
+            },
+            "position": {
+                "x": 250,
+                "y": 200
+            }
+        },
+        {
+            "id": "flow-result",
+            "type": "end",
+            "data": {
+                "label": "🎉 Flow Complete",
+                "description": "Test completed successfully"
+            },
+            "position": {
+                "x": 250,
+                "y": 350
+            }
+        }
+    ],
+    "edges": [
+        {
+            "id": "edge-start-to-task",
+            "source": "flow-start",
+            "target": "task-test-task",
+            "animated": true,
+            "style": {
+                "stroke": "#10b981",
+                "strokeWidth": 3
+            }
+        },
+        {
+            "id": "edge-task-to-result",
+            "source": "task-test-task",
+            "target": "flow-result",
+            "animated": true,
+            "style": {
+                "stroke": "#22c55e",
+                "strokeWidth": 3
+            }
+        }
+    ]
+}

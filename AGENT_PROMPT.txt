@@ -1,0 +1,60 @@
+Create a React Flow DSL (JSON) from the provided Prefect workflow code.
+
+STRUCTURE:
+{
+  "nodes": [array of node objects],
+  "edges": [array of edge objects]
+}
+
+NODE FORMAT:
+{
+  "id": "unique-id",
+  "type": "flow|task|end",
+  "data": {
+    "label": "🌊/⚡/🎉 Name",
+    "description": "Brief description"
+  },
+  "position": {"x": 250, "y": <vertical_position>}
+}
+
+NODE TYPES:
+- Flow start → type: "flow", icon: 🌊
+- Tasks → type: "task", icon: ⚡  
+- Flow end → type: "end", icon: 🎉
+
+LAYOUT RULES:
+- All nodes at x: 250 (vertical alignment)
+- Start at y: 50
+- Space nodes 150px apart vertically (y: 50, 200, 350, 500...)
+- NEVER use parentNode or extent properties
+- Use absolute positioning only
+
+EDGE FORMAT:
+{
+  "id": "edge-source-target",
+  "source": "source-id",
+  "target": "target-id",
+  "animated": true,
+  "style": {"stroke": "#10b981", "strokeWidth": 3}
+}
+
+EDGE COLORS:
+- Use green tones: #10b981, #22c55e
+
+WORKFLOW MAPPING:
+1. @flow function → "Flow Start" node
+2. @task functions → task nodes (one per task)
+3. Function calls → edges showing execution order
+4. Return statement → "Flow Complete" node
+
+CRITICAL RULES:
+✓ Unique IDs for all nodes/edges
+✓ Vertical center-aligned layout
+✓ 150px minimum spacing
+✓ Animated green edges
+✓ NO parent-child relationships
+✓ NO inline styling on nodes
+✓ Extract descriptions from docstrings
+
+Return only valid JSON, no markdown formatting.
+
