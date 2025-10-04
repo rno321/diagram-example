@@ -1,6 +1,7 @@
 // Glassmorphic Pink Theme - Copy this to CustomNode.tsx
 import React from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
+import { PlayCircle, Zap, CheckCircle2 } from 'lucide-react';
 
 // Flow Start Node
 export function FlowNode({ data }: NodeProps) {
@@ -23,6 +24,7 @@ export function FlowNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
+                <PlayCircle className="w-8 h-8 mb-2 text-blue-500" />
                 <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
@@ -60,6 +62,7 @@ export function TaskNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
+                <Zap className="w-7 h-7 mb-2 text-blue-500" />
                 <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
@@ -97,6 +100,7 @@ export function EndNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
+                <CheckCircle2 className="w-8 h-8 mb-2 text-green-500" />
                 <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
