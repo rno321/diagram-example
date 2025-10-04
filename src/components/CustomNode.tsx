@@ -5,7 +5,7 @@ import { Handle, Position, NodeProps } from '@xyflow/react';
 export function FlowNode({ data }: NodeProps) {
     return (
         <div
-            className="px-5 py-4 rounded-2xl min-w-[200px]"
+            className="px-6 py-6 rounded-2xl min-w-[220px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.1)',
                 border: '2px solid rgba(59, 130, 246, 0.5)',
@@ -22,9 +22,9 @@ export function FlowNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
+                <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
-                    <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
+                    <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
                 )}
             </div>
 
@@ -42,7 +42,7 @@ export function FlowNode({ data }: NodeProps) {
 export function TaskNode({ data }: NodeProps) {
     return (
         <div
-            className="px-5 py-4 rounded-2xl min-w-[200px]"
+            className="px-6 py-6 rounded-2xl min-w-[220px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.9)',
                 border: '2px solid rgba(59, 130, 246, 0.6)',
@@ -59,9 +59,9 @@ export function TaskNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
+                <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
-                    <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
+                    <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
                 )}
             </div>
 
@@ -79,7 +79,7 @@ export function TaskNode({ data }: NodeProps) {
 export function EndNode({ data }: NodeProps) {
     return (
         <div
-            className="px-5 py-4 rounded-2xl min-w-[200px]"
+            className="px-6 py-6 rounded-2xl min-w-[220px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.9)',
                 border: '2px solid rgba(59, 130, 246, 0.6)',
@@ -96,9 +96,9 @@ export function EndNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
+                <div className="font-bold text-2xl text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
-                    <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
+                    <div className="text-lg text-gray-700 mt-2 text-center">{(data as any).description}</div>
                 )}
             </div>
         </div>
