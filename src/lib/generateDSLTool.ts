@@ -190,7 +190,6 @@ IMPORTANT:
             schema: dslSchema,
             system: systemPrompt,
             prompt: userPrompt,
-            temperature: 0.3,
         });
 
         return result.object;
