@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "Prefect Flow Visualizer",
-    description: "Visualize Prefect flow logs as interactive diagrams",
+    title: "React Flow DSL Renderer",
+    description: "Render React Flow DSL JSON as interactive diagrams",
 };
 
 export default function RootLayout({
