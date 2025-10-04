@@ -21,7 +21,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 200
+                "y": 220
             }
         },
         {
@@ -33,7 +33,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 350
+                "y": 390
             }
         }
     ],
@@ -42,6 +42,7 @@
             "id": "edge-start-to-task",
             "source": "flow-start",
             "target": "task-test-task",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#10b981",
@@ -52,6 +53,7 @@
             "id": "edge-task-to-result",
             "source": "task-test-task",
             "target": "flow-result",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#22c55e",

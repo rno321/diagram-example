@@ -25,7 +25,7 @@ NODE TYPES:
 LAYOUT RULES:
 - All nodes at x: 250 (vertical alignment)
 - Start at y: 50
-- Space nodes 150px apart vertically (y: 50, 200, 350, 500...)
+- Space nodes 170px apart vertically (y: 50, 220, 390, 560...)
 - NEVER use parentNode or extent properties
 - Use absolute positioning only
 
@@ -34,6 +34,7 @@ EDGE FORMAT:
   "id": "edge-source-target",
   "source": "source-id",
   "target": "target-id",
+  "type": "straight",
   "animated": true,
   "style": {"stroke": "#10b981", "strokeWidth": 3}
 }

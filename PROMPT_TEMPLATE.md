@@ -65,17 +65,17 @@ Each node must have:
 - Use absolute positioning for all nodes
 - Vertical layout (top-to-bottom flow)
 - Center-align nodes horizontally (same x coordinate)
-- Vertical spacing: 150px between nodes minimum
+- Vertical spacing: 170px between nodes
 - Starting position: `x: 250, y: 50`
-- Subsequent nodes: increment y by 150-200px
+- Subsequent nodes: increment y by 170px
 
 **Example positioning:**
 
 ```
 Flow Start:     x: 250, y: 50
-Task 1:         x: 250, y: 200
-Task 2:         x: 250, y: 350
-Flow Complete:  x: 250, y: 500
+Task 1:         x: 250, y: 220
+Task 2:         x: 250, y: 390
+Flow Complete:  x: 250, y: 560
 ```
 
 ### 5. Edge Structure
@@ -87,6 +87,7 @@ Create edges for each execution flow:
   "id": "edge-source-to-target",
   "source": "source-node-id",
   "target": "target-node-id",
+  "type": "straight",
   "animated": true,
   "style": {
     "stroke": "#10b981",
@@ -95,8 +96,9 @@ Create edges for each execution flow:
 }
 ```
 
-**Edge Types:**
+**Edge Configuration:**
 
+- Always use `"type": "straight"` for clean vertical connections
 - Flow → Task: Green (`#10b981`)
 - Task → Task: Green (`#22c55e`)
 - Task → Result: Green (`#22c55e`)
@@ -163,7 +165,7 @@ Generate:
         "label": "⚡ process_data",
         "description": "Process the input data"
       },
-      "position": { "x": 250, "y": 200 }
+      "position": { "x": 250, "y": 220 }
     },
     {
       "id": "flow-result",
@@ -172,7 +174,7 @@ Generate:
         "label": "🎉 Flow Complete",
         "description": "Workflow completed"
       },
-      "position": { "x": 250, "y": 350 }
+      "position": { "x": 250, "y": 390 }
     }
   ],
   "edges": [
@@ -180,6 +182,7 @@ Generate:
       "id": "edge-start-to-task",
       "source": "flow-start",
       "target": "task-process-data",
+      "type": "straight",
       "animated": true,
       "style": { "stroke": "#10b981", "strokeWidth": 3 }
     },
@@ -187,6 +190,7 @@ Generate:
       "id": "edge-task-to-result",
       "source": "task-process-data",
       "target": "flow-result",
+      "type": "straight",
       "animated": true,
       "style": { "stroke": "#22c55e", "strokeWidth": 3 }
     }
@@ -198,9 +202,10 @@ Generate:
 
 - [ ] All nodes have unique IDs
 - [ ] Nodes use absolute positioning (no parent-child relationships)
-- [ ] Vertical spacing of 150-200px between nodes
+- [ ] Vertical spacing of 170px between nodes
 - [ ] All nodes centered horizontally (same x value)
 - [ ] Edges connect in execution order
+- [ ] All edges use `type: "straight"` for clean lines
 - [ ] Animated edges with green color scheme
 - [ ] Flow starts with type "flow"
 - [ ] Flow ends with type "end"
@@ -214,10 +219,10 @@ Generate:
 ❌ **DO NOT** use `parentNode` or `extent: "parent"` - breaks edge rendering
 ❌ **DO NOT** include inline style objects on nodes - custom components handle this
 ❌ **DO NOT** use `type: "group"` - not needed without parent-child relationships
-❌ **DO NOT** overlap nodes - ensure adequate vertical spacing
+❌ **DO NOT** overlap nodes - ensure adequate vertical spacing (170px)
 ❌ **DO NOT** use different x coordinates - keep nodes aligned vertically
 ❌ **DO NOT** forget edge IDs - must be unique
-❌ **DO NOT** use `smoothstep` edge type with complex setups - use default or omit
+❌ **DO NOT** use curved edge types - always use `type: "straight"` for vertical layouts
 
 ## Success Criteria
 

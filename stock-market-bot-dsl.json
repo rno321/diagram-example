@@ -21,7 +21,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 200
+                "y": 220
             }
         },
         {
@@ -33,7 +33,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 350
+                "y": 390
             }
         },
         {
@@ -45,7 +45,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 500
+                "y": 560
             }
         },
         {
@@ -57,7 +57,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 650
+                "y": 730
             }
         },
         {
@@ -69,7 +69,7 @@
             },
             "position": {
                 "x": 250,
-                "y": 800
+                "y": 900
             }
         }
     ],
@@ -78,6 +78,7 @@
             "id": "edge-start-to-process",
             "source": "flow-start",
             "target": "task-process-query",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#10b981",
@@ -88,6 +89,7 @@
             "id": "edge-process-to-extract",
             "source": "task-process-query",
             "target": "task-extract-ticker",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#10b981",
@@ -98,6 +100,7 @@
             "id": "edge-extract-to-fetch",
             "source": "task-extract-ticker",
             "target": "task-fetch-data",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#10b981",
@@ -108,6 +111,7 @@
             "id": "edge-fetch-to-format",
             "source": "task-fetch-data",
             "target": "task-format-response",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#10b981",
@@ -118,6 +122,7 @@
             "id": "edge-format-to-result",
             "source": "task-format-response",
             "target": "flow-result",
+            "type": "straight",
             "animated": true,
             "style": {
                 "stroke": "#22c55e",
