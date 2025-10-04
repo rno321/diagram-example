@@ -3,13 +3,9 @@
 import React, { useEffect, useMemo } from 'react';
 import {
     ReactFlow,
-    Background,
     Controls,
-    MiniMap,
     useNodesState,
     useEdgesState,
-    Panel,
-    BackgroundVariant,
     Node,
     Edge,
 } from '@xyflow/react';
@@ -122,36 +118,7 @@ export default function DSLDiagram({ dslData }: DSLDiagramProps) {
                 }}
                 proOptions={{ hideAttribution: false }}
             >
-                <Background variant={BackgroundVariant.Dots} gap={12} size={1} />
                 <Controls />
-                <MiniMap
-                    nodeColor={(node) => {
-                        if (node.type === 'group') return '#b8b8ff';
-                        if (node.type === 'process') return '#2196f3';
-                        if (node.type === 'flow' || node.type === 'flow-start') return '#4caf50';
-                        if (node.type === 'task' || node.type === 'task-exec') return '#fbc02d';
-                        if (node.type === 'end') return '#2e7d32';
-                        return '#9e9e9e';
-                    }}
-                    maskColor="rgb(240, 240, 240, 0.6)"
-                />
-                <Panel position="top-left" className="bg-white rounded-lg shadow-md p-3 m-2">
-                    <div className="text-sm font-semibold text-gray-800 mb-2">Flow Visualization</div>
-                    <div className="flex flex-col gap-1 text-xs text-gray-600">
-                        <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-full bg-purple-300"></div>
-                            <span>Flow (Group)</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-full bg-gray-400"></div>
-                            <span>Task</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="text-green-600 font-semibold">✓</span>
-                            <span>Completed</span>
-                        </div>
-                    </div>
-                </Panel>
             </ReactFlow>
         </div>
     );

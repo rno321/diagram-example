@@ -22,7 +22,6 @@ export function FlowNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🌊</div>
                 <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
@@ -60,7 +59,6 @@ export function TaskNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">⚡</div>
                 <div className="font-bold text-base text-purple-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-xs text-purple-700 mt-1 text-center">{(data as any).description}</div>
@@ -98,7 +96,6 @@ export function EndNode({ data }: NodeProps) {
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🎉</div>
                 <div className="font-bold text-base text-green-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-xs text-green-800 mt-1 text-center">{(data as any).description}</div>
