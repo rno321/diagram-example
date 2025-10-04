@@ -1,4 +1,4 @@
-import { generateText } from 'ai';
+import { generateText, generateObject } from 'ai';
 import { z } from 'zod';
 
 /**
@@ -92,7 +92,7 @@ SEPARATION OF CONCERNS:
 - Styling = Component files (handled separately)
 - Icons = Lucide React (rendered by components)
 
-Return ONLY valid JSON, no markdown formatting, no code blocks.`;
+CRITICAL: Return ONLY valid JSON. Do NOT wrap in markdown code blocks. Do NOT include \`\`\`json or \`\`\`. Just the raw JSON object.`;
 
         const userPrompt = `Generate a workflow DSL from the following ${workflowType} workflow:\n\n${workflowCode}`;
 
@@ -130,6 +130,33 @@ Return ONLY valid JSON, no markdown formatting, no code blocks.`;
 };
 
 /**
+ * JSON Schema for DSL using Zod
+ */
+const dslSchema = z.object({
+    nodes: z.array(
+        z.object({
+            id: z.string(),
+            type: z.enum(['flow', 'task', 'end']),
+            data: z.object({
+                label: z.string(),
+                description: z.string().optional(),
+            }),
+            position: z.object({
+                x: z.number(),
+                y: z.number(),
+            }),
+        })
+    ),
+    edges: z.array(
+        z.object({
+            id: z.string(),
+            source: z.string(),
+            target: z.string(),
+        })
+    ),
+});
+
+/**
  * Standalone function to generate DSL (can be used without tool system)
  */
 export async function generateWorkflowDSL(
@@ -145,20 +172,28 @@ export async function generateWorkflowDSL(
 - Vertical layout: x=250, y spacing of 170px
 - Edges: only id, source, target
 
-Return ONLY valid JSON.`;
+NODE TYPES:
+- "flow" - Only if there's a trigger (webhook, message, schedule)
+- "task" - For each task/step
+- "end" - Final completion node
+
+IMPORTANT:
+- All nodes at x: 250
+- Start at y: 50, increment by 170px
+- Edges have ONLY: id, source, target (no style, type, or animated properties)`;
 
     const userPrompt = `Generate a workflow DSL from this ${workflowType} workflow:\n\n${workflowCode}`;
 
     try {
-        const result = await generateText({
+        const result = await generateObject({
             model,
+            schema: dslSchema,
             system: systemPrompt,
             prompt: userPrompt,
             temperature: 0.3,
         });
 
-        const dslJson = JSON.parse(result.text);
-        return dslJson;
+        return result.object;
     } catch (error) {
         console.error('Error generating DSL:', error);
         throw error;
