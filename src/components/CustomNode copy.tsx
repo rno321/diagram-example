@@ -20,15 +20,15 @@ export function CustomNode({ data }: NodeProps) {
     const getStatusIcon = (status?: string) => {
         switch (status) {
             case 'running':
-                return '⚙️';
+                return '●';
             case 'completed':
-                return '✅';
+                return '✓';
             case 'failed':
-                return '❌';
+                return '✗';
             case 'created':
-                return '📝';
+                return '○';
             default:
-                return '📋';
+                return '○';
         }
     };
 
@@ -57,7 +57,6 @@ export function ProcessNode({ data }: NodeProps) {
             <Handle type="target" position={Position.Top} className="w-3 h-3" />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🚀</div>
                 <div className="font-bold text-base text-blue-900">{data.label}</div>
                 {data.description && (
                     <div className="text-xs text-blue-700 mt-1">{data.description}</div>
@@ -75,7 +74,6 @@ export function FlowNode({ data }: NodeProps) {
             <Handle type="target" position={Position.Top} className="w-3 h-3" />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🌊</div>
                 <div className="font-bold text-base text-green-900">{data.label}</div>
                 {data.description && (
                     <div className="text-xs text-green-700 mt-1 text-center">{data.description}</div>
@@ -93,7 +91,6 @@ export function TaskNode({ data }: NodeProps) {
             <Handle type="target" position={Position.Top} className="w-3 h-3" />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">⚡</div>
                 <div className="font-bold text-base text-yellow-900">{data.label}</div>
                 {data.description && (
                     <div className="text-xs text-yellow-700 mt-1 text-center">{data.description}</div>
@@ -111,7 +108,6 @@ export function EndNode({ data }: NodeProps) {
             <Handle type="target" position={Position.Top} className="w-3 h-3" />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🎉</div>
                 <div className="font-bold text-base text-green-900">{data.label}</div>
                 {data.description && (
                     <div className="text-xs text-green-800 mt-1 font-medium">{data.description}</div>

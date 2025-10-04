@@ -115,6 +115,7 @@ export default function DSLDiagram({ dslData }: DSLDiagramProps) {
                 defaultEdgeOptions={{
                     type: 'smoothstep',
                     animated: true,
+                    style: { stroke: '#d1d5db', strokeWidth: 2, strokeDasharray: '5,5' },
                 }}
                 proOptions={{ hideAttribution: false }}
             >

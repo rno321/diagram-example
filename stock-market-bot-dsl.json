@@ -4,7 +4,7 @@
             "id": "flow-start",
             "type": "flow",
             "data": {
-                "label": "🌊 Flow Start",
+                "label": "Flow Start",
                 "description": "Stock Market Assistant - Telegram Bot"
             },
             "position": {
@@ -16,7 +16,7 @@
             "id": "task-process-query",
             "type": "task",
             "data": {
-                "label": "⚡ process_stock_query",
+                "label": "process_stock_query",
                 "description": "Process a stock query end-to-end"
             },
             "position": {
@@ -28,7 +28,7 @@
             "id": "task-extract-ticker",
             "type": "task",
             "data": {
-                "label": "⚡ extract_ticker_symbol",
+                "label": "extract_ticker_symbol",
                 "description": "Use OpenAI to extract the stock ticker symbol"
             },
             "position": {
@@ -40,7 +40,7 @@
             "id": "task-fetch-data",
             "type": "task",
             "data": {
-                "label": "⚡ fetch_stock_data",
+                "label": "fetch_stock_data",
                 "description": "Fetch stock data from Yahoo Finance"
             },
             "position": {
@@ -52,7 +52,7 @@
             "id": "task-format-response",
             "type": "task",
             "data": {
-                "label": "⚡ format_stock_response",
+                "label": "format_stock_response",
                 "description": "Format stock data into user-friendly message"
             },
             "position": {
@@ -64,7 +64,7 @@
             "id": "flow-result",
             "type": "end",
             "data": {
-                "label": "🎉 Flow Complete",
+                "label": "Flow Complete",
                 "description": "Response sent to Telegram user"
             },
             "position": {
@@ -77,57 +77,27 @@
         {
             "id": "edge-start-to-process",
             "source": "flow-start",
-            "target": "task-process-query",
-            "type": "straight",
-            "animated": true,
-            "style": {
-                "stroke": "#10b981",
-                "strokeWidth": 3
-            }
+            "target": "task-process-query"
         },
         {
             "id": "edge-process-to-extract",
             "source": "task-process-query",
-            "target": "task-extract-ticker",
-            "type": "straight",
-            "animated": true,
-            "style": {
-                "stroke": "#10b981",
-                "strokeWidth": 3
-            }
+            "target": "task-extract-ticker"
         },
         {
             "id": "edge-extract-to-fetch",
             "source": "task-extract-ticker",
-            "target": "task-fetch-data",
-            "type": "straight",
-            "animated": true,
-            "style": {
-                "stroke": "#10b981",
-                "strokeWidth": 3
-            }
+            "target": "task-fetch-data"
         },
         {
             "id": "edge-fetch-to-format",
             "source": "task-fetch-data",
-            "target": "task-format-response",
-            "type": "straight",
-            "animated": true,
-            "style": {
-                "stroke": "#10b981",
-                "strokeWidth": 3
-            }
+            "target": "task-format-response"
         },
         {
             "id": "edge-format-to-result",
             "source": "task-format-response",
-            "target": "flow-result",
-            "type": "straight",
-            "animated": true,
-            "style": {
-                "stroke": "#22c55e",
-                "strokeWidth": 3
-            }
+            "target": "flow-result"
         }
     ]
 }

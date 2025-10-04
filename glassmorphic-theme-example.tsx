@@ -2,15 +2,15 @@
 import React from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 
-// 🌊 Flow Start Node - Glassmorphic Pink
+// Flow Start Node
 export function FlowNode({ data }: NodeProps) {
     return (
         <div
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
                 background: 'rgba(255, 255, 255, 0.1)',
-                border: '2px solid rgba(236, 72, 153, 0.4)',
-                boxShadow: '0 8px 32px 0 rgba(236, 72, 153, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
+                border: '2px solid rgba(255, 0, 113, 0.4)',
+                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
             }}
@@ -19,11 +19,10 @@ export function FlowNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#ec4899' }}
+                style={{ background: '#ff0071' }}
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🌊</div>
                 <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
                     <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
@@ -34,21 +33,21 @@ export function FlowNode({ data }: NodeProps) {
                 type="source"
                 position={Position.Bottom}
                 className="w-3 h-3"
-                style={{ background: '#ec4899' }}
+                style={{ background: '#ff0071' }}
             />
         </div>
     );
 }
 
-// ⚡ Task Node - Glassmorphic Purple
+// Task Node
 export function TaskNode({ data }: NodeProps) {
     return (
         <div
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
-                background: 'rgba(168, 85, 247, 0.15)',
-                border: '2px solid rgba(168, 85, 247, 0.5)',
-                boxShadow: '0 8px 32px 0 rgba(168, 85, 247, 0.25)',
+                background: 'rgba(255, 255, 255, 0.9)',
+                border: '2px solid rgba(255, 0, 113, 0.5)',
+                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.25)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
             }}
@@ -57,14 +56,13 @@ export function TaskNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#a855f7' }}
+                style={{ background: '#ff0071' }}
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">⚡</div>
-                <div className="font-bold text-base text-purple-900">{(data as any).label}</div>
+                <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
-                    <div className="text-xs text-purple-700 mt-1 text-center">{(data as any).description}</div>
+                    <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
                 )}
             </div>
 
@@ -72,21 +70,21 @@ export function TaskNode({ data }: NodeProps) {
                 type="source"
                 position={Position.Bottom}
                 className="w-3 h-3"
-                style={{ background: '#a855f7' }}
+                style={{ background: '#ff0071' }}
             />
         </div>
     );
 }
 
-// 🎉 End Node - Glassmorphic Green
+// End Node
 export function EndNode({ data }: NodeProps) {
     return (
         <div
             className="px-5 py-4 rounded-2xl min-w-[200px]"
             style={{
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '2px solid rgba(16, 185, 129, 0.5)',
-                boxShadow: '0 8px 32px 0 rgba(16, 185, 129, 0.2)',
+                background: 'rgba(255, 255, 255, 0.9)',
+                border: '2px solid rgba(255, 0, 113, 0.5)',
+                boxShadow: '0 8px 32px 0 rgba(255, 0, 113, 0.2)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
             }}
@@ -95,14 +93,13 @@ export function EndNode({ data }: NodeProps) {
                 type="target"
                 position={Position.Top}
                 className="w-3 h-3"
-                style={{ background: '#10b981' }}
+                style={{ background: '#ff0071' }}
             />
 
             <div className="flex flex-col items-center">
-                <div className="text-2xl mb-2">🎉</div>
-                <div className="font-bold text-base text-green-900">{(data as any).label}</div>
+                <div className="font-bold text-base text-gray-900">{(data as any).label}</div>
                 {(data as any).description && (
-                    <div className="text-xs text-green-800 mt-1 text-center">{(data as any).description}</div>
+                    <div className="text-xs text-gray-700 mt-1 text-center">{(data as any).description}</div>
                 )}
             </div>
         </div>
