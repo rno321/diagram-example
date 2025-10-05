@@ -41,7 +41,7 @@ NODE TYPES:
 LAYOUT RULES:
 - All nodes at x: 250 (vertical alignment)
 - Start at y: 50
-- Space nodes 170px apart vertically (y: 50, 220, 390, 560...)
+- Space nodes 200px apart vertically (y: 50, 250, 450, 650...)
 - NEVER use parentNode or extent properties
 - Use absolute positioning only
 
@@ -79,7 +79,7 @@ NO TRIGGER (skip Flow Start):
 CRITICAL RULES:
 ✓ Unique IDs for all nodes/edges
 ✓ Vertical center-aligned layout (x: 250 for all nodes)
-✓ 170px spacing between nodes
+✓ 200px spacing between nodes
 ✓ NO parent-child relationships
 ✓ NO style properties anywhere in DSL
 ✓ NO emojis in labels (use human-readable titles)
@@ -98,7 +98,7 @@ CRITICAL: Return ONLY valid JSON. Do NOT wrap in markdown code blocks. Do NOT in
 
         try {
             const result = await generateText({
-                model: 'gpt-5-nano', // You can change this to your preferred model
+                model: 'gpt-5', // You can change this to your preferred model
                 system: systemPrompt,
                 prompt: userPrompt,
                 temperature: 0.0, // Lower temperature for more consistent JSON
@@ -169,7 +169,7 @@ export async function generateWorkflowDSL(
 - NO style properties in DSL
 - Flow Start node ONLY if there's a specific trigger
 - Human-readable labels (no emojis, no underscores)
-- Vertical layout: x=250, y spacing of 170px
+- Vertical layout: x=250, y spacing of 200px
 - Edges: only id, source, target
 
 NODE TYPES:
@@ -179,7 +179,7 @@ NODE TYPES:
 
 IMPORTANT:
 - All nodes at x: 250
-- Start at y: 50, increment by 170px
+- Start at y: 50, increment by 200px
 - Edges have ONLY: id, source, target (no style, type, or animated properties)`;
 
     const userPrompt = `Generate a workflow DSL from this ${workflowType} workflow:\n\n${workflowCode}`;
