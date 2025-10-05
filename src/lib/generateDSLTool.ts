@@ -8,9 +8,9 @@ export const generateWorkflowDSLTool = {
     description: 'Generate a React Flow DSL (JSON) from workflow code or description. Returns a clean, style-free JSON structure with nodes and edges.',
     parameters: z.object({
         workflowCode: z.string().describe('The workflow code or description to convert to DSL'),
-        workflowType: z.enum(['prefect', 'generic']).optional().describe('Type of workflow (prefect for Prefect workflows, generic for others)'),
     }),
-    execute: async ({ workflowCode, workflowType = 'generic' }: { workflowCode: string; workflowType?: 'prefect' | 'generic' }) => {
+    execute: async ({ workflowCode }: { workflowCode: string }) => {
+        const workflowType = 'prefect';
         // System prompt for DSL generation
         const systemPrompt = `You are a workflow DSL generator. Generate clean, style-free React Flow DSL JSON.
 
@@ -161,9 +161,9 @@ const dslSchema = z.object({
  */
 export async function generateWorkflowDSL(
     workflowCode: string,
-    model: any,
-    workflowType: 'prefect' | 'generic' = 'generic'
+    model: any
 ) {
+    const workflowType = 'prefect';
     const systemPrompt = `You are a workflow DSL generator. Generate clean, style-free React Flow DSL JSON following these rules:
 
 - NO style properties in DSL

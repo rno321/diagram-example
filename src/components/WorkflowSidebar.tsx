@@ -80,20 +80,11 @@ export default function WorkflowSidebar({
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-white">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
                         <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
                     </div>
 
                     {showControls && (
                         <div className="flex items-center gap-2">
-                            {/* Refresh Button */}
-                            <button
-                                onClick={() => setKey(prev => prev + 1)}
-                                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                                title="Refresh diagram"
-                            >
-                                <RefreshCw className="w-4 h-4 text-gray-600" />
-                            </button>
 
                             {/* Expand/Collapse Button */}
                             <button
